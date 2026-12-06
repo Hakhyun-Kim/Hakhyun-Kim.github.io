@@ -26,6 +26,7 @@ npm run preview  # serve the built site
   project links point here, and every blog page carries `noindex`. The pages still build, so old
   direct URLs keep working.
 - `src/layouts/Base.astro` — shared head, header, footer.
+- `src/components/Story.astro` — the Story page (`/story/`, `/ko/story/`): a general, public version of the 2026 career talk, told as stages. Diagrams are inline SVGs pre-rendered from the talk into `src/data/story-visuals.json`; slide images in `public/story/` come from `public/slides/working-abroad.pdf`. Keep it public-safe: no current-employer internals, no build-time numbers, no family details.
 
 ## Content
 
