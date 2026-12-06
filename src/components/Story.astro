@@ -210,8 +210,8 @@ const stages: Stage[] = [
     title: { ko: 'AI 코딩 에이전트와 혼자 만들기', en: 'Building alone with AI coding agents' },
     body: [
       {
-        ko: '쉬는 동안, 그리고 그 뒤로 AI 코딩 에이전트와 혼자 게임과 도구를 만들어 GitHub Pages에 공개해 왔습니다. 기획부터 코드, 사운드까지 AI와 페어로 만든 3D 로그라이크, 온체인 한옥 장터 같은 것들입니다.',
-        en: 'During a break and since, I have been building games and tools alone with AI coding agents and publishing them on GitHub Pages: a 3D roguelike paired with AI from design to code to sound, an on-chain hanok market, and more.',
+        ko: '쉬는 동안, 그리고 그 뒤로 AI 코딩 에이전트와 혼자 게임과 도구를 만들어 GitHub Pages에 공개해 왔습니다. 모두 브라우저에서 바로 플레이할 수 있습니다: <a href="https://hakhyun-kim.github.io/defenehero/" target="_blank" rel="noopener">용사 수학 디펜스</a>(조합할 때마다 수학 문제가 열리는 3D 타워 디펜스), <a href="https://hakhyun-kim.github.io/dungeon100/" target="_blank" rel="noopener">백층 던전</a>(3D 로그라이크), <a href="https://hakhyun-kim.github.io/giwa-village/" target="_blank" rel="noopener">기와장터</a>(온체인 한옥 장터), <a href="https://hakhyun-kim.github.io/door-runner/" target="_blank" rel="noopener">두 문 러너</a>(3D 수학 러너).',
+        en: 'During a break and since, I have been building games and tools alone with AI coding agents and publishing them on GitHub Pages. All of them play right in the browser: <a href="https://hakhyun-kim.github.io/defenehero/" target="_blank" rel="noopener">DefenseHero</a> (a 3D tower defense where every hero fusion opens a math problem), <a href="https://hakhyun-kim.github.io/dungeon100/" target="_blank" rel="noopener">dungeon100</a> (a 3D roguelike), <a href="https://hakhyun-kim.github.io/giwa-village/" target="_blank" rel="noopener">GIWA Village</a> (an on-chain hanok market) and <a href="https://hakhyun-kim.github.io/door-runner/" target="_blank" rel="noopener">Door Runner</a> (a 3D math runner).',
       },
       {
         ko: '혼자 만들수록 결국 다시 빌드와 테스트, 배포 이야기로 돌아왔습니다. 만드는 속도가 빨라질수록, 믿을 수 있는 확인 장치가 더 필요했습니다.',
@@ -219,8 +219,9 @@ const stages: Stage[] = [
       },
     ],
     images: [
-      { src: '/projects/dungeon100.png', alt: { ko: '백층 던전 게임 화면', en: 'dungeon100 game screen' }, caption: { ko: '백층 던전: 그래픽과 사운드까지 전부 코드로 만든 3D 로그라이크', en: 'dungeon100: a 3D roguelike with every graphic and sound made in code' }, href: 'https://hakhyun-kim.github.io/dungeon100/' },
-      { src: '/projects/giwa-village.png', alt: { ko: '기와장터 화면', en: 'GIWA Village screen' }, caption: { ko: '기와장터: 3D 한옥 마을 장터, 게임 서버 없이 온체인으로', en: 'GIWA Village: a 3D hanok market, on-chain with no game server' }, href: 'https://hakhyun-kim.github.io/giwa-village/' },
+      { src: '/projects/defensehero.jpg', alt: { ko: '용사 수학 디펜스 게임 화면', en: 'DefenseHero game screen' }, caption: { ko: '용사 수학 디펜스: 용사를 조합할 때마다 수학 문제가 열리는 3D 타워 디펜스 ▶ 플레이', en: 'DefenseHero: a 3D tower defense where every fusion opens a math problem ▶ Play' }, href: 'https://hakhyun-kim.github.io/defenehero/' },
+      { src: '/projects/dungeon100.png', alt: { ko: '백층 던전 게임 화면', en: 'dungeon100 game screen' }, caption: { ko: '백층 던전: 그래픽과 사운드까지 전부 코드로 만든 3D 로그라이크 ▶ 플레이', en: 'dungeon100: a 3D roguelike with every graphic and sound made in code ▶ Play' }, href: 'https://hakhyun-kim.github.io/dungeon100/' },
+      { src: '/projects/giwa-village.png', alt: { ko: '기와장터 화면', en: 'GIWA Village screen' }, caption: { ko: '기와장터: 3D 한옥 마을 장터, 게임 서버 없이 온체인으로 ▶ 열기', en: 'GIWA Village: a 3D hanok market, on-chain with no game server ▶ Open' }, href: 'https://hakhyun-kim.github.io/giwa-village/' },
     ],
   },
   {
@@ -296,7 +297,7 @@ const alternate = isKo ? '/story/' : '/ko/story/';
         </div>
         <div class="stage-body">
           <div class="stage-text">
-            {s.body.map((p) => <p class="reveal">{t(p)}</p>)}
+            {s.body.map((p) => <p class="reveal" set:html={t(p)} />)}
           </div>
           {s.visuals?.map((k) => <div class="visual reveal" set:html={vis(k)} />)}
           {s.images && (
