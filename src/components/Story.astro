@@ -23,6 +23,7 @@ type Stage = {
   images?: Img[];
   loot?: { en: string; ko: string };
   next?: { en: string; ko: string };
+  split?: { title: { en: string; ko: string }; body: { en: string; ko: string }[]; visuals?: (keyof typeof V)[] };
 };
 
 const stages: Stage[] = [
@@ -110,26 +111,31 @@ const stages: Stage[] = [
     n: '04',
     years: '2015–2017',
     place: { ko: '넥슨 · 성남', en: 'NEXON · Seongnam' },
-    title: { ko: '보스전: 권한 없이 코드 리뷰 들여오기', en: 'Boss fight: bringing in code review with no authority' },
+    title: { ko: '언리얼 온라인 액션 게임', en: 'An Unreal online action game' },
     body: [
       {
-        ko: '언리얼 데디케이티드 서버 기반 온라인 액션 게임에서 PhysX 물리와 보스 몬스터 AI(비헤이비어 트리)를 만들었습니다. 진짜 보스전은 따로 있었습니다.',
-        en: 'On a UE4 online action game with dedicated servers, I built PhysX physics and the boss monster AI with Behavior Trees. The real boss fight was somewhere else.',
-      },
-      {
-        ko: '팀에는 테스트도 리뷰도 없이 코드가 들어갔고, 저는 제 코드를 믿을 수 없었습니다. 프로그래머 10명 정도인 팀에 코드 리뷰를 들이고 싶었지만, 저는 시니어 프로그래머였을 뿐 정할 권한이 없었습니다. 그래서 동료부터 한 명씩, 사람마다 다른 이유로 설득했습니다.',
-        en: 'Code went in with no tests and no review, and I could not trust my own. I wanted code review on a team of about ten programmers, but I was a senior programmer with no authority to decide it. So I persuaded people one at a time, peers first, with a different reason for each person.',
-      },
-      {
-        ko: '리뷰 도구는 없었고 리뷰 리스트만 두고 1:1로 했습니다. 꽤 랜덤해서, 화장실 가다가 잡히는 일도 많았습니다. 설명하다가 스스로 “아, 이거지” 하는 순간이 많았고, 저도 동료가 찾아 준 버그보다 설명하다 제가 찾은 버그가 더 많았습니다. 잘 설명하려면 정확히 이해해야 하니까요.',
-        en: 'There was no review tool, just a review list and one-on-one talks. It was fairly random; people often got grabbed on the way to the restroom. Explaining their own code, people kept stopping with an “ah, that’s it”. I found more of my own bugs by explaining than colleagues found for me. To explain well, you have to understand exactly.',
-      },
-      {
-        ko: '설득은 오래 걸렸지만 자리 잡는 건 생각보다 빨랐습니다. 이어서 UE4 빌드 자동화를 빌드 검증부터 만들었고, 자연스럽게 빌드와 시스템을 맡게 됐습니다.',
-        en: 'Persuading took a long time, but it settled in faster than I expected. Then I set up UE4 build automation, starting with build verification, and naturally became the person for builds and systems.',
+        ko: '언리얼 데디케이티드 서버 기반 온라인 액션 게임에서 PhysX 물리와 보스 몬스터 AI(비헤이비어 트리)를 만들었습니다.',
+        en: 'On a UE4 online action game with dedicated servers, I built PhysX physics and the boss monster AI with Behavior Trees.',
       },
     ],
-    visuals: ['persuade', 'daily'],
+    split: {
+      title: { ko: '권한 없이 코드 리뷰 들여오기', en: 'Bringing in code review with no authority' },
+      body: [
+        {
+          ko: '팀에는 테스트도 리뷰도 없이 코드가 들어갔고, 저는 제 코드를 믿을 수 없었습니다. 프로그래머 10명 정도인 팀에 코드 리뷰를 들이고 싶었지만, 저는 시니어 프로그래머였을 뿐 정할 권한이 없었습니다. 그래서 동료부터 한 명씩, 사람마다 다른 이유로 설득했습니다.',
+          en: 'Code went in with no tests and no review, and I could not trust my own. I wanted code review on a team of about ten programmers, but I was a senior programmer with no authority to decide it. So I persuaded people one at a time, peers first, with a different reason for each person.',
+        },
+        {
+          ko: '리뷰 도구는 없었고 리뷰 리스트만 두고 1:1로 했습니다. 꽤 랜덤해서, 화장실 가다가 잡히는 일도 많았습니다. 설명하다가 스스로 “아, 이거지” 하는 순간이 많았고, 저도 동료가 찾아 준 버그보다 설명하다 제가 찾은 버그가 더 많았습니다. 잘 설명하려면 정확히 이해해야 하니까요.',
+          en: 'There was no review tool, just a review list and one-on-one talks. It was fairly random; people often got grabbed on the way to the restroom. Explaining their own code, people kept stopping with an “ah, that’s it”. I found more of my own bugs by explaining than colleagues found for me. To explain well, you have to understand exactly.',
+        },
+        {
+          ko: '설득은 오래 걸렸지만 자리 잡는 건 생각보다 빨랐습니다. 이어서 UE4 빌드 자동화를 빌드 검증부터 만들었고, 자연스럽게 빌드와 시스템을 맡게 됐습니다.',
+          en: 'Persuading took a long time, but it settled in faster than I expected. Then I set up UE4 build automation, starting with build verification, and naturally became the person for builds and systems.',
+        },
+      ],
+      visuals: ['persuade', 'daily'],
+    },
     loot: { ko: '설명하려면 정확히 이해해야 한다', en: 'To explain it, you have to understand it' },
   },
   {
@@ -305,6 +311,15 @@ const alternate = isKo ? '/story/' : '/ko/story/';
               ))}
             </div>
           )}
+          {s.split && (
+            <>
+              <h3 class="split-title reveal">{t(s.split.title)}</h3>
+              <div class="stage-text">
+                {s.split.body.map((p) => <p class="reveal">{t(p)}</p>)}
+              </div>
+              {s.split.visuals?.map((k) => <div class="visual reveal" set:html={vis(k)} />)}
+            </>
+          )}
           {s.loot && (
             <div class="loot reveal">
               <span class="loot-icon" aria-hidden="true">◆</span>
@@ -427,6 +442,7 @@ const alternate = isKo ? '/story/' : '/ko/story/';
   .stage-n { display: inline-block; font-family: ui-monospace, monospace; font-size: 0.8rem; font-weight: 700; color: #fff; background: var(--gradient); padding: 0.22rem 0.6rem; border-radius: 6px; margin-right: 0.6rem; }
   .stage-meta { color: var(--text-faint); font-size: 0.92rem; }
   .stage-head h2 { font-size: clamp(1.45rem, 3.2vw, 2rem); margin: 0.8rem 0 1rem; letter-spacing: -0.015em; }
+  .split-title { font-size: 1.3rem; margin: 2.4rem 0 1rem; padding-left: 0.7rem; border-left: 4px solid var(--accent); }
   .stage-text p { font-size: 1.04rem; line-height: 1.85; color: var(--text); max-width: 46rem; margin: 0 0 1rem; }
   .shots { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1rem; max-width: 820px; margin: 1.6rem 0; }
   .shots figure { margin: 0; }
